@@ -1,0 +1,69 @@
+# ─── Miscellaneous ────────────────────────────────────────────────────────────
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# ─── Flutter / Dart / Pub ─────────────────────────────────────────────────────
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ─── Environment & Secrets ────────────────────────────────────────────────────
+# .env files contain API keys and credentials — never commit
+.env
+.env.local
+.env.production
+functions/.env
+functions/.env.local
+
+# Firebase service account — contains a private key
+# See assets/service_account.example.json for the expected structure
+assets/service_account.json
+
+# Firebase generated config (each developer generates their own)
+lib/firebase_options.dart
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+.firebaserc
+
+# Firebase web push service worker — contains project-specific config
+# See web/firebase-messaging-sw.example.js for the template
+web/firebase-messaging-sw.js
+
+# ─── Node (Cloud Functions) ──────────────────────────────────────────────────
+node_modules/
+
+# ─── Flutter DevTools ─────────────────────────────────────────────────────────
+devtools_options.yaml

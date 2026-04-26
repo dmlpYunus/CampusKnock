@@ -1,0 +1,11 @@
+firstName,lastName,email,password,title,departmentId
+Ahmet,Yılmaz,ahmet.yilmaz@campusknock.com,A1234567,Dr.,dept_computer_engineering
+Fatma,Kaya,fatma.kaya@campusknock.com,A1234567,Prof. Dr.,dept_electrical_engineering
+Mehmet,Demir,mehmet.demir@campusknock.com,A1234567,Dr.,dept_mechanical_engineering
+Ayşe,Çelik,ayse.celik@campusknock.com,A1234567,Doç. Dr.,dept_civil_engineering
+Mustafa,Şahin,mustafa.sahin@campusknock.com,A1234567,Dr. Öğr. Üyesi,dept_industrial_engineering
+Zeynep,Arslan,zeynep.arslan@campusknock.com,A1234567,Dr.,dept_mathematics
+Ali,Koç,ali.koc@campusknock.com,A1234567,Prof. Dr.,dept_physics
+Elif,Kurt,elif.kurt@campusknock.com,A1234567,Dr. Öğr. Üyesi,dept_business_administration
+Hasan,Özkan,hasan.ozkan@campusknock.com,A1234567,Dr.,dept_economics
+Merve,Aydın,merve.aydin@campusknock.com,A1234567,Doç. Dr.,dept_psychology

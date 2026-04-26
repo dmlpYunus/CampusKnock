@@ -1,0 +1,7 @@
+type,label_tr,label_en
+rejection,Konu uygun değil,Topic not appropriate
+rejection,İzin / Hastalık,Leave / Illness
+rejection,Program çakışması,Schedule conflict
+rejection,Başka bir öğrenci ile dolu,Slot already taken
+cancellation,Öğrenci isteği ile iptal,Cancelled by student request
+cancellation,Program değişikliği,Schedule change

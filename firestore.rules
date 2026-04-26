@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isStudent() {
+      return isAuthenticated() && getUserRole() == 'student';
+    }
+
+    function isInstructor() {
+      return isAuthenticated() && getUserRole() == 'instructor';
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() == 'admin';
+    }
+
+    function isActiveUser() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+
+    // Users collection
+    match /users/{uid} {
+      allow read: if isAuthenticated() && (isOwner(uid) || isAdmin() || resource.data.role == 'instructor' || isInstructor());
+      allow create: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow update: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Students collection
+    match /students/{uid} {
+      allow read: if isAuthenticated() && (isOwner(uid) || isAdmin() || isInstructor());
+      allow create: if isAuthenticated() && isOwner(uid);
+      allow update: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Instructors collection
+    match /instructors/{uid} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin();
+      allow update: if isAuthenticated() && (isOwner(uid) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Departments collection — publicly readable (needed for signup screen)
+    match /departments/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Appointments collection
+    match /appointments/{id} {
+      allow read: if isAuthenticated() && (
+        isAdmin() ||
+        resource.data.studentId == request.auth.uid ||
+        resource.data.instructorId == request.auth.uid ||
+        // Students need to query slot availability by instructorId + date.
+        // Firestore rules can't restrict by query filters, so any student can
+        // technically read any appointment document. Client-side queries are
+        // scoped to the student's own data; only slot-count queries read others.
+        isStudent()
+      );
+      allow create: if isAuthenticated() && (
+        isAdmin() ||
+        (isStudent() && isActiveUser()) ||
+        // Instructor proposing a reschedule creates the replacement appointment
+        (isInstructor() && isActiveUser() &&
+         request.resource.data.instructorId == request.auth.uid &&
+         request.resource.data.topic == '__RESCHEDULE_PROPOSAL__')
+      );
+      allow update: if isAuthenticated() && (
+        isAdmin() ||
+        resource.data.studentId == request.auth.uid ||
+        resource.data.instructorId == request.auth.uid
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Notifications collection
+    match /notifications/{id} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Rejection reasons
+    match /rejectionReasons/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Settings
+    match /settings/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Logs
+    match /logs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated();
+      allow update, delete: if false;
+    }
+  }
+}
